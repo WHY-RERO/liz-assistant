@@ -1,0 +1,13 @@
+google-genai
+opencv-python
+SpeechRecognition
+pyaudio
+psutil
+Pillow
+requests
+cryptography
+
+pywin32; sys_platform == "win32"
+mss; sys_platform == "win32"
+pyttsx3; sys_platform == "win32"
+pywinauto; sys_platform == "win32"

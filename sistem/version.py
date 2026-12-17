@@ -1,0 +1,4 @@
+VERSION = "3.2"
+BUILD = "2026.08.09-1"
+
+STAMP = f"v{VERSION} build {BUILD}"

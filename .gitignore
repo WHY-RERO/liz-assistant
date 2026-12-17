@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+.env
+graphify-out/

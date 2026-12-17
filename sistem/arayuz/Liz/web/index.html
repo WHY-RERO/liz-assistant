@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>LİZ</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">L<b>İ</b>Z</span>
+      <span class="sep"></span>
+      <div class="brand-sub">
+        <span class="link"><i id="link-dot"></i><em id="link-text">ÇEKİRDEK ARANIYOR</em></span>
+      </div>
+    </div>
+    <div class="top-center"></div>
+    <nav class="buttons">
+      <button id="btn-mic" title="Mikrofon (F4)">&#xE720;</button>
+      <button id="btn-pause" title="Beklet / Devam (F5)">&#xE769;</button>
+      <button id="btn-cam" title="Kamera (F6)">&#xE722;</button>
+      <button id="btn-sfx" title="Efekt sesleri (F7)">&#xE767;</button>
+      <button id="btn-full" title="Tam ekran (F11)">&#xE740;</button>
+      <button id="btn-min" title="Küçült">&#xE921;</button>
+      <button id="btn-power" class="danger" title="Kapat">&#xE7E8;</button>
+    </nav>
+  </header>
+
+  <section id="left" class="col">
+    <article class="panel" id="p-system" data-code="SYS-01">
+      <h3>SİSTEM DURUMU</h3>
+      <div class="cpu-row">
+        <svg class="gauge" viewBox="0 0 100 100">
+          <circle class="g-track" cx="50" cy="50" r="42"></circle>
+          <circle class="g-fill" id="cpu-arc" cx="50" cy="50" r="42"></circle>
+          <circle class="g-spin" cx="50" cy="50" r="33"></circle>
+        </svg>
+        <div class="gauge-label"><b id="cpu-text">--</b><span>CPU</span></div>
+        <div class="cpu-spark"><span class="tiny">İŞLEMCİ YÜKÜ</span><canvas id="cpu-spark"></canvas></div>
+      </div>
+      <div class="row"><span>BELLEK</span><b id="ram-text">--</b></div>
+      <div class="bar" id="ram-bar"><i></i></div>
+      <div class="row"><span>DEPOLAMA</span><b id="disk-text">--</b></div>
+      <div class="bar" id="disk-bar"><i></i></div>
+    </article>
+    <article class="panel" id="p-net" data-code="NET-02">
+      <h3>AĞ TRAFİĞİ</h3>
+      <div class="row"><b class="c1" id="net-down">▼ --</b><b class="amber" id="net-up">▲ --</b></div>
+      <canvas id="net-spark"></canvas>
+    </article>
+    <article class="panel" id="p-power" data-code="PWR-03">
+      <h3>GÜÇ · OTURUM</h3>
+      <div class="row"><span>PİL</span><b id="bat-text">--</b></div>
+      <div class="bar reserve" id="bat-bar"><i></i></div>
+      <div class="row"><span>ÇALIŞMA SÜRESİ</span><b id="uptime">--</b></div>
+    </article>
+  </section>
+
+  <section id="right" class="col">
+    <article class="panel" id="p-time" data-code="UTC+3">
+      <h3>ZAMAN</h3>
+      <div class="clock"><b id="clock">00:00</b><span id="secs">00</span></div>
+      <div class="tiny" id="date">--</div>
+      <div class="bar thin" id="day-bar"><i></i></div>
+    </article>
+    <article class="panel" id="p-weather" data-code="ATM-05">
+      <h3>HAVA DURUMU</h3>
+      <div class="weather"><b id="w-temp">--</b><span id="w-city">KONUM</span></div>
+      <ul id="w-details"><li>Veri bekleniyor</li></ul>
+    </article>
+    <article class="panel" id="p-agenda" data-code="CAL-06">
+      <h3>AJANDA · BUGÜN</h3>
+      <p id="agenda">Veri bekleniyor</p>
+    </article>
+  </section>
+
+  <div id="cam" class="panel hidden" data-code="CAM-08">
+    <h3>KAMERA</h3>
+    <img id="cam-img" alt="">
+  </div>
+
+  <div id="center">
+    <div class="meters">
+      <div class="meter"><span>SES GİRİŞİ</span><div class="mbar"><i id="m-in"></i></div></div>
+      <div id="state">ÇEKİRDEK BAĞLANTISI BEKLENİYOR</div>
+      <div class="meter right"><span>SES ÇIKIŞI</span><div class="mbar"><i id="m-out"></i></div></div>
+    </div>
+    <canvas id="scope"></canvas>
+    <div id="caption"></div>
+  </div>
+
+  <article class="panel" id="p-log" data-code="LOG-07">
+    <h3>ETKİNLİK AKIŞI</h3>
+    <ol id="log"></ol>
+  </article>
+
+  <div id="hints">F4 MİKROFON · F5 BEKLET · F6 KAMERA<br>F7 SES · F11 TAM EKRAN<br><small>LİZ ÇEKİRDEK ARAYÜZÜ · v2.0</small></div>
+</div>
+
+<div id="grain"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
