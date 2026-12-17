@@ -2,10 +2,10 @@
 
 # 🎙️ LİZ
 
-### Sesli Kişisel Asistan
+### Real-Time Voice Assistant
 
-Google **Gemini Live API** ile gerçek zamanlı Türkçe konuşan, bilgisayarı sesle kontrol eden kişisel asistan.
-Windows ve macOS'ta tek kod tabanıyla çalışır; telefon tarayıcısından da kullanılabilir.
+A personal assistant that speaks Turkish in real time using the Google **Gemini Live API** and controls your computer by voice.
+Runs on Windows and macOS from a single codebase and can also be used from a phone browser.
 
 ![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini_Live-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
@@ -14,32 +14,32 @@ Windows ve macOS'ta tek kod tabanıyla çalışır; telefon tarayıcısından da
 
 ![Windows](https://img.shields.io/badge/Windows-0078D4?style=flat-square&logo=windows&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)
-![License](https://img.shields.io/badge/lisans-MIT-green?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
 </div>
 
 ---
 
-## ✨ Özellikler
+## ✨ Features
 
 | | |
 |---|---|
-| 🗣️ **Sesli sohbet** | Gemini Live ile kesintisiz, sözü kesilebilen konuşma |
-| 📅 **Takvim ve anımsatıcılar** | Etkinlik ekleme, okuma, silme (Outlook veya yerleşik takvim) |
-| 💬 **WhatsApp** | Kişi adı veya numarayla mesaj hazırlama ve gönderme |
-| 👁️ **Ekran ve kamera** | Aktif pencereyi veya webcam görüntüsünü modele aktarma |
-| 🎵 **Medya** | Spotify veya YouTube'da müzik çalma |
-| 🚀 **Uygulama açma** | Başlat menüsünü tarayarak uygulama başlatma |
-| 💻 **Kabuk** | Güvenlik filtreli PowerShell / bash komutları |
-| 🧠 **Kalıcı hafıza** | Hava durumu, sistem bilgisi ve kullanıcıya dair hatırlananlar |
-| 📱 **Telefondan kontrol** | Telefon tarayıcısından kendi bilgisayarını kullanma (QR ile bağlantı) |
-| 🌌 **Arayüz** | Three.js tabanlı animasyonlu masaüstü arayüzü (WPF + WebView2) |
+| 🗣️ **Voice conversation** | Continuous, interruptible conversation with Gemini Live |
+| 📅 **Calendar & reminders** | Add, read and delete events (Outlook or built-in calendar) |
+| 💬 **WhatsApp** | Compose and send messages by contact name or number |
+| 👁️ **Screen & camera** | Share the active window or webcam feed with the model |
+| 🎵 **Media** | Play music on Spotify or YouTube |
+| 🚀 **App launcher** | Launch applications by scanning the Start menu |
+| 💻 **Shell** | Safety-filtered PowerShell / bash commands |
+| 🧠 **Persistent memory** | Weather, system info and long-term user memory |
+| 📱 **Phone control** | Use your own computer from a phone browser (QR pairing) |
+| 🌌 **Interface** | Animated Three.js desktop UI (WPF + WebView2) |
 
-## 🚀 Kurulum
+## 🚀 Installation
 
 ### Windows
 
-`BASLAT.bat` dosyasına çift tıklayın. İlk çalıştırmada Python 3.12'yi (winget) kurar, sanal ortam oluşturur, paketleri yükler, masaüstü kısayolu ekler ve asistanı başlatır.
+Double-click `BASLAT.bat`. On first run it installs Python 3.12 (via winget), creates a virtual environment, installs dependencies, adds a desktop shortcut and starts the assistant.
 
 ### macOS
 
@@ -47,7 +47,7 @@ Windows ve macOS'ta tek kod tabanıyla çalışır; telefon tarayıcısından da
 ./sistem/BASLAT.command
 ```
 
-### Elle kurulum
+### Manual setup
 
 ```bash
 cd sistem
@@ -57,75 +57,75 @@ pip install -r requirements.txt
 python main.py
 ```
 
-macOS'ta etkinleştirme komutu `source .venv/bin/activate` şeklindedir.
+On macOS, activate the environment with `source .venv/bin/activate`.
 
 > [!TIP]
-> İlk açılışta **Gemini API anahtarı** istenir. Ücretsiz anahtarı [aistudio.google.com/apikey](https://aistudio.google.com/apikey) adresinden alabilirsiniz.
+> A **Gemini API key** is requested on first launch. You can get a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 
-## ⚙️ Yapılandırma
+## ⚙️ Configuration
 
-`sistem/config/api_keys.example.json` dosyasını `api_keys.json` adıyla kopyalayın:
+Copy `sistem/config/api_keys.example.json` to `api_keys.json`:
 
-| Anahtar | Açıklama |
+| Key | Description |
 |---|---|
-| `gemini_api_key` | Zorunlu |
-| `voice` | Gemini sesi (Charon, Puck, Aoede, Kore, Fenrir, Leda, Orus, Zephyr) |
-| `calendar_backend` | `auto` (varsayılan) / `outlook` / `local` |
-| `web_remote_access` | `false` ise telefon erişimi yalnızca yerel ağla sınırlanır |
+| `gemini_api_key` | Required |
+| `voice` | Gemini voice (Charon, Puck, Aoede, Kore, Fenrir, Leda, Orus, Zephyr) |
+| `calendar_backend` | `auto` (default) / `outlook` / `local` |
+| `web_remote_access` | If `false`, phone access is limited to the local network |
 
-Kişisel dosyalar (`api_keys.json`, `memory.json`, `phone_book.json`, takvim dosyaları) yalnızca yerel bilgisayarda tutulur ve `.gitignore` ile depodan hariç bırakılır. Örnek şablonlar `*.example.json` dosyalarındadır.
+Personal files (`api_keys.json`, `memory.json`, `phone_book.json`, calendar files) stay on the local machine and are excluded from the repository via `.gitignore`. Templates are provided as `*.example.json`.
 
-## 📱 Telefondan Kontrol
+## 📱 Phone Control
 
-`TELEFON.bat` sunucuyu, bilgisayar ajanını ve isteğe bağlı Cloudflare tünelini başlatır; ekrana adres ve QR kod basar.
+`TELEFON.bat` starts the server, the desktop agent and an optional Cloudflare tunnel, then prints the address and a QR code.
 
 > [!WARNING]
-> Adres bir token ile korunur. **Şifre gibi davranın, kimseyle paylaşmayın.**
+> The address is protected by a token. **Treat it like a password and never share it.**
 
-## 📦 EXE Derleme
+## 📦 Building the EXE
 
 ```powershell
 cd sistem
 powershell -ExecutionPolicy Bypass -File build_exe.ps1
 ```
 
-| Seçenek | Etkisi |
+| Option | Effect |
 |---|---|
-| `-Console` | Konsol penceresiyle derler (hata ayıklama) |
-| `-OneFile` | Tek dosya .exe |
-| `-Clean` | Sıfırdan derler |
+| `-Console` | Build with a console window (debugging) |
+| `-OneFile` | Single-file .exe |
+| `-Clean` | Clean build |
 
-Tanılama için: `LIZ.exe --selftest`
+Diagnostics: `LIZ.exe --selftest`
 
-## 📁 Proje Yapısı
+## 📁 Project Structure
 
 ```
-├── BASLAT.bat / BASLAT.ps1   Windows kurulum ve başlatıcı
-├── TELEFON.bat               telefon erişimi başlatıcı
+├── BASLAT.bat / BASLAT.ps1   Windows installer and launcher
+├── TELEFON.bat               phone access launcher
 └── sistem/
-    ├── main.py               Gemini Live çekirdeği, ses döngüsü, araç dağıtımı
-    ├── liz_ui.py             masaüstü arayüz köprüsü
-    ├── tool_defs.py          Gemini function-calling araç tanımları
-    ├── prompt_loader.py      sistem talimatını platforma uyarlar
-    ├── actions/              takvim, WhatsApp, medya, ekran, kabuk, hava durumu
-    ├── arayuz/Liz/           WPF + WebView2 arayüz (Three.js sahnesi)
-    ├── liz_web/              telefon sunucusu (FastAPI) ve bilgisayar ajanı
-    ├── helpers/              macOS takvim ve ekran yardımcıları (Swift)
-    ├── memory/               kalıcı hafıza yöneticisi
-    └── core/prompt.txt       asistan talimatları
+    ├── main.py               Gemini Live core, audio loop, tool dispatch
+    ├── liz_ui.py             desktop UI bridge
+    ├── tool_defs.py          Gemini function-calling tool definitions
+    ├── prompt_loader.py      adapts the system prompt per platform
+    ├── actions/              calendar, WhatsApp, media, screen, shell, weather
+    ├── arayuz/Liz/           WPF + WebView2 UI (Three.js scene)
+    ├── liz_web/              phone server (FastAPI) and desktop agent
+    ├── helpers/              macOS calendar and screen helpers (Swift)
+    ├── memory/               persistent memory manager
+    └── core/prompt.txt       assistant instructions
 ```
 
-## ⚠️ Bilinen Sınırlar
+## ⚠️ Known Limitations
 
-- Ücretsiz Cloudflare tünelinin adresi her başlatmada değişir.
-- Outlook'a yazmak yapılandırılmış bir Outlook profili gerektirir.
-- Spotify / WhatsApp otomasyonu tuş simülasyonu kullanır; bu sırada başka pencereye tıklanmamalıdır.
+- The free Cloudflare tunnel address changes on every start.
+- Writing to Outlook requires a configured Outlook profile.
+- Spotify / WhatsApp automation uses simulated keystrokes; avoid clicking other windows while it runs.
 
-## 📄 Lisans
+## 📄 License
 
-[MIT](LICENSE) lisansı ile dağıtılmaktadır.
+Distributed under the [MIT](LICENSE) License.
 
-Üçüncü taraf bileşenler: `cloudflared` Apache-2.0 ([sistem/CLOUDFLARED_LICENSE.txt](sistem/CLOUDFLARED_LICENSE.txt)), Three.js MIT ([sistem/arayuz/Liz/web/vendor/three/LICENSE](sistem/arayuz/Liz/web/vendor/three/LICENSE)).
+Third-party components: `cloudflared` Apache-2.0 ([sistem/CLOUDFLARED_LICENSE.txt](sistem/CLOUDFLARED_LICENSE.txt)), Three.js MIT ([sistem/arayuz/Liz/web/vendor/three/LICENSE](sistem/arayuz/Liz/web/vendor/three/LICENSE)).
 
 ---
 
