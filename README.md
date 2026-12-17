@@ -1,32 +1,45 @@
-# LİZ — Sesli Kişisel Asistan
+<div align="center">
 
-Google **Gemini Live API** ile gerçek zamanlı Türkçe konuşan, bilgisayarı sesle kontrol eden kişisel asistan. Windows ve macOS'ta tek kod tabanıyla çalışır; telefon tarayıcısından da kullanılabilir.
+# 🎙️ LİZ
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-Live%20API-4285F4?logo=google&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-10%20WPF%20%2B%20WebView2-512BD4?logo=dotnet&logoColor=white)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey)
+### Sesli Kişisel Asistan
 
-## Özellikler
+Google **Gemini Live API** ile gerçek zamanlı Türkçe konuşan, bilgisayarı sesle kontrol eden kişisel asistan.
+Windows ve macOS'ta tek kod tabanıyla çalışır; telefon tarayıcısından da kullanılabilir.
+
+![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_Live-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![.NET](https://img.shields.io/badge/WPF_+_WebView2-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)
+
+![Windows](https://img.shields.io/badge/Windows-0078D4?style=flat-square&logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)
+![License](https://img.shields.io/badge/lisans-MIT-green?style=flat-square)
+
+</div>
+
+---
+
+## ✨ Özellikler
 
 | | |
 |---|---|
-| **Sesli sohbet** | Gemini Live ile kesintisiz, sözü kesilebilen konuşma |
-| **Takvim ve anımsatıcılar** | Etkinlik ekleme, okuma, silme — Outlook veya yerleşik takvim |
-| **WhatsApp** | Kişi adı veya numarayla mesaj hazırlama ve gönderme |
-| **Ekran ve kamera** | Aktif pencereyi veya webcam görüntüsünü modele aktarma |
-| **Medya** | Spotify veya YouTube'da müzik çalma |
-| **Uygulama açma** | Başlat menüsünü tarayarak uygulama başlatma |
-| **Kabuk** | Güvenlik filtreli PowerShell / bash komutları |
-| **Hava durumu, sistem bilgisi, kalıcı hafıza** | |
-| **Telefondan kontrol** | Telefon tarayıcısından kendi bilgisayarını kullanma (QR ile bağlantı) |
-| **Arayüz** | Three.js tabanlı animasyonlu masaüstü arayüzü (WPF + WebView2) |
+| 🗣️ **Sesli sohbet** | Gemini Live ile kesintisiz, sözü kesilebilen konuşma |
+| 📅 **Takvim ve anımsatıcılar** | Etkinlik ekleme, okuma, silme (Outlook veya yerleşik takvim) |
+| 💬 **WhatsApp** | Kişi adı veya numarayla mesaj hazırlama ve gönderme |
+| 👁️ **Ekran ve kamera** | Aktif pencereyi veya webcam görüntüsünü modele aktarma |
+| 🎵 **Medya** | Spotify veya YouTube'da müzik çalma |
+| 🚀 **Uygulama açma** | Başlat menüsünü tarayarak uygulama başlatma |
+| 💻 **Kabuk** | Güvenlik filtreli PowerShell / bash komutları |
+| 🧠 **Kalıcı hafıza** | Hava durumu, sistem bilgisi ve kullanıcıya dair hatırlananlar |
+| 📱 **Telefondan kontrol** | Telefon tarayıcısından kendi bilgisayarını kullanma (QR ile bağlantı) |
+| 🌌 **Arayüz** | Three.js tabanlı animasyonlu masaüstü arayüzü (WPF + WebView2) |
 
-## Kurulum
+## 🚀 Kurulum
 
 ### Windows
 
-`BASLAT.bat` dosyasına çift tıklayın. İlk çalıştırmada Python 3.12'yi (winget) kurar, sanal ortam oluşturur, paketleri yükler, masaüstü kısayolu ekler ve başlatır.
+`BASLAT.bat` dosyasına çift tıklayın. İlk çalıştırmada Python 3.12'yi (winget) kurar, sanal ortam oluşturur, paketleri yükler, masaüstü kısayolu ekler ve asistanı başlatır.
 
 ### macOS
 
@@ -39,14 +52,17 @@ Google **Gemini Live API** ile gerçek zamanlı Türkçe konuşan, bilgisayarı 
 ```bash
 cd sistem
 python -m venv .venv
-.venv/Scripts/activate          # macOS: source .venv/bin/activate
+.venv/Scripts/activate
 pip install -r requirements.txt
 python main.py
 ```
 
-İlk açılışta **Gemini API anahtarı** istenir: [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+macOS'ta etkinleştirme komutu `source .venv/bin/activate` şeklindedir.
 
-## Yapılandırma
+> [!TIP]
+> İlk açılışta **Gemini API anahtarı** istenir. Ücretsiz anahtarı [aistudio.google.com/apikey](https://aistudio.google.com/apikey) adresinden alabilirsiniz.
+
+## ⚙️ Yapılandırma
 
 `sistem/config/api_keys.example.json` dosyasını `api_keys.json` adıyla kopyalayın:
 
@@ -59,11 +75,14 @@ python main.py
 
 Kişisel dosyalar (`api_keys.json`, `memory.json`, `phone_book.json`, takvim dosyaları) yalnızca yerel bilgisayarda tutulur ve `.gitignore` ile depodan hariç bırakılır. Örnek şablonlar `*.example.json` dosyalarındadır.
 
-## Telefondan kontrol
+## 📱 Telefondan Kontrol
 
-`TELEFON.bat` sunucuyu, bilgisayar ajanını ve isteğe bağlı Cloudflare tünelini başlatır; ekrana adres ve QR kod basar. Adres bir token ile korunur — **şifre gibi davranın, paylaşmayın.**
+`TELEFON.bat` sunucuyu, bilgisayar ajanını ve isteğe bağlı Cloudflare tünelini başlatır; ekrana adres ve QR kod basar.
 
-## EXE derleme
+> [!WARNING]
+> Adres bir token ile korunur. **Şifre gibi davranın, kimseyle paylaşmayın.**
+
+## 📦 EXE Derleme
 
 ```powershell
 cd sistem
@@ -76,37 +95,45 @@ powershell -ExecutionPolicy Bypass -File build_exe.ps1
 | `-OneFile` | Tek dosya .exe |
 | `-Clean` | Sıfırdan derler |
 
-Tanılama: `LIZ.exe --selftest`
+Tanılama için: `LIZ.exe --selftest`
 
-## Proje yapısı
+## 📁 Proje Yapısı
 
 ```
-BASLAT.bat / BASLAT.ps1   Windows kurulum ve başlatıcı
-TELEFON.bat               telefon erişimi başlatıcı
-sistem/
-  main.py                 Gemini Live çekirdeği, ses döngüsü, araç dağıtımı
-  liz_ui.py               masaüstü arayüz köprüsü
-  tool_defs.py            Gemini function-calling araç tanımları
-  prompt_loader.py        sistem talimatını platforma uyarlar
-  actions/                takvim, WhatsApp, medya, ekran, kabuk, hava durumu ...
-  arayuz/Liz/             WPF + WebView2 arayüz (Three.js sahnesi)
-  liz_web/                telefon sunucusu (FastAPI) ve bilgisayar ajanı
-  helpers/                macOS takvim ve ekran yardımcıları (Swift)
-  memory/                 kalıcı hafıza yöneticisi
-  core/prompt.txt         asistan talimatları
+├── BASLAT.bat / BASLAT.ps1   Windows kurulum ve başlatıcı
+├── TELEFON.bat               telefon erişimi başlatıcı
+└── sistem/
+    ├── main.py               Gemini Live çekirdeği, ses döngüsü, araç dağıtımı
+    ├── liz_ui.py             masaüstü arayüz köprüsü
+    ├── tool_defs.py          Gemini function-calling araç tanımları
+    ├── prompt_loader.py      sistem talimatını platforma uyarlar
+    ├── actions/              takvim, WhatsApp, medya, ekran, kabuk, hava durumu
+    ├── arayuz/Liz/           WPF + WebView2 arayüz (Three.js sahnesi)
+    ├── liz_web/              telefon sunucusu (FastAPI) ve bilgisayar ajanı
+    ├── helpers/              macOS takvim ve ekran yardımcıları (Swift)
+    ├── memory/               kalıcı hafıza yöneticisi
+    └── core/prompt.txt       asistan talimatları
 ```
 
-## Bilinen sınırlar
+## ⚠️ Bilinen Sınırlar
 
 - Ücretsiz Cloudflare tünelinin adresi her başlatmada değişir.
 - Outlook'a yazmak yapılandırılmış bir Outlook profili gerektirir.
 - Spotify / WhatsApp otomasyonu tuş simülasyonu kullanır; bu sırada başka pencereye tıklanmamalıdır.
 
-## Lisanslar
+## 📄 Lisans
 
-`cloudflared` Apache-2.0 lisanslıdır (`sistem/CLOUDFLARED_LICENSE.txt`). Three.js MIT lisanslıdır (`sistem/arayuz/Liz/web/vendor/three/LICENSE`).
+[MIT](LICENSE) lisansı ile dağıtılmaktadır.
 
-## Geliştirici
+Üçüncü taraf bileşenler: `cloudflared` Apache-2.0 ([sistem/CLOUDFLARED_LICENSE.txt](sistem/CLOUDFLARED_LICENSE.txt)), Three.js MIT ([sistem/arayuz/Liz/web/vendor/three/LICENSE](sistem/arayuz/Liz/web/vendor/three/LICENSE)).
+
+---
+
+<div align="center">
 
 **RERO** · Diyarbakır, Türkiye
-GitHub: [@WHY-RERO](https://github.com/WHY-RERO) · Web: [why-reronuzzz.com](https://why-reronuzzz.com)
+
+[![GitHub](https://img.shields.io/badge/GitHub-WHY--RERO-181717?style=flat-square&logo=github)](https://github.com/WHY-RERO)
+[![Web](https://img.shields.io/badge/Web-why--reronuzzz.com-0A66C2?style=flat-square&logo=googlechrome&logoColor=white)](https://why-reronuzzz.com)
+
+</div>
