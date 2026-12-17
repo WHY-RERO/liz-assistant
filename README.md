@@ -4,11 +4,10 @@
 
 ### Real-Time Voice Assistant
 
-A personal assistant that speaks Turkish in real time using the Google **Gemini Live API** and controls your computer by voice.
+A personal assistant that talks with you in real time and controls your computer by voice.
 Runs on Windows and macOS from a single codebase and can also be used from a phone browser.
 
 ![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini_Live-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![.NET](https://img.shields.io/badge/WPF_+_WebView2-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)
 
@@ -24,7 +23,7 @@ Runs on Windows and macOS from a single codebase and can also be used from a pho
 
 | | |
 |---|---|
-| 🗣️ **Voice conversation** | Continuous, interruptible conversation with Gemini Live |
+| 🗣️ **Voice conversation** | Natural, continuous conversation you can interrupt anytime |
 | 📅 **Calendar & reminders** | Add, read and delete events (Outlook or built-in calendar) |
 | 💬 **WhatsApp** | Compose and send messages by contact name or number |
 | 👁️ **Screen & camera** | Share the active window or webcam feed with the model |
@@ -103,7 +102,7 @@ Diagnostics: `LIZ.exe --selftest`
 ├── BASLAT.bat / BASLAT.ps1   Windows installer and launcher
 ├── TELEFON.bat               phone access launcher
 └── sistem/
-    ├── main.py               Gemini Live core, audio loop, tool dispatch
+    ├── main.py               assistant core, audio loop, tool dispatch
     ├── liz_ui.py             desktop UI bridge
     ├── tool_defs.py          Gemini function-calling tool definitions
     ├── prompt_loader.py      adapts the system prompt per platform
